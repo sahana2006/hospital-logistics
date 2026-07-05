@@ -1,0 +1,66 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  color-scheme: light;
+  --bg: #edf7fb;
+  --bg-deep: #062f3a;
+  --primary: #0d6efd;
+  --teal: #13b8a6;
+  --teal-deep: #0a766c;
+  --text: #203845;
+  --text-strong: #08212b;
+  --line: rgba(6, 47, 58, 0.12);
+  --card: rgba(255, 255, 255, 0.88);
+  --shadow: 0 24px 60px rgba(6, 47, 58, 0.15);
+  --shadow-soft: 0 12px 30px rgba(6, 47, 58, 0.12);
+  font-family: 'Manrope', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: inherit;
+  background:
+    radial-gradient(circle at top left, rgba(19, 184, 166, 0.14), transparent 28%),
+    radial-gradient(circle at top right, rgba(13, 110, 253, 0.16), transparent 34%),
+    linear-gradient(180deg, #f8fcfe 0%, #edf7fb 50%, #e7f3f8 100%);
+  color: var(--text);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.24) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.08), transparent 70%);
+  opacity: 0.35;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+p {
+  line-height: 1.7;
+}

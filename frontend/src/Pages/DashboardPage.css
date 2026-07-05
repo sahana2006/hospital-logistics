@@ -1,0 +1,86 @@
+.dashboard-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+}
+
+.dashboard-card {
+  width: min(100%, 42rem);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 28px;
+  box-shadow: 0 24px 60px rgba(6, 47, 58, 0.16);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dashboard-kicker {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: #0a766c;
+}
+
+.dashboard-header h1 {
+  margin: 0.35rem 0 0;
+  color: #08212b;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+}
+
+.btn-outline {
+  border: 1px solid rgba(6, 47, 58, 0.18);
+  border-radius: 999px;
+  padding: 0.75rem 1.1rem;
+  background: transparent;
+  color: #08212b;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.dashboard-grid article {
+  background: rgba(248, 252, 254, 0.95);
+  border: 1px solid rgba(6, 47, 58, 0.08);
+  border-radius: 18px;
+  padding: 1rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.dashboard-grid span {
+  color: #31505d;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.dashboard-grid strong {
+  color: #08212b;
+  font-size: 1.05rem;
+}
+
+.dashboard-copy {
+  margin: 1.25rem 0 0;
+  color: #31505d;
+}
+
+.dashboard-back-link {
+  display: inline-flex;
+  margin-top: 1rem;
+  color: #0a766c;
+  font-weight: 700;
+}
