@@ -1,51 +1,76 @@
+import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import './DashboardPage.css'
+import DashboardLayout from '../components/layout/DashboardLayout'
+import RequireAuth from '../components/RequireAuth'
+import RequireRole from '../components/RequireRole'
+import NurseSidebar from '../components/sidebars/NurseSidebar'
+import PorterSidebar from '../components/sidebars/PorterSidebar'
+import NurseOverview from './nurse/NurseOverview'
+import NurseCreateRequest from './nurse/NurseCreateRequest'
+import NurseActiveRequests from './nurse/NurseActiveRequests'
+import NurseRequestHistory from './nurse/NurseRequestHistory'
+import NurseNotifications from './nurse/NurseNotifications'
+import NurseProfile from './nurse/NurseProfile'
+import PorterOverview from './porter/PorterOverview'
+import PorterAssignedTasks from './porter/PorterAssignedTasks'
+import PorterActiveTask from './porter/PorterActiveTask'
+import PorterTaskHistory from './porter/PorterTaskHistory'
+import PorterNotifications from './porter/PorterNotifications'
+import PorterProfile from './porter/PorterProfile'
 
-function DashboardPage({ onNavigate }) {
-  const { user, logout, isLoading } = useAuth()
+function DashboardRedirect() {
+  const { user } = useAuth()
 
-  const handleLogout = async () => {
-    await logout()
-    onNavigate('/')
+  if (user?.role === 'PORTER') {
+    return <Navigate to="/dashboard/porter/overview" replace />
   }
 
+  return <Navigate to="/dashboard/nurse/overview" replace />
+}
+
+function DashboardPage() {
   return (
-    <main className="dashboard-shell">
-      <section className="dashboard-card">
-        <div className="dashboard-header">
-          <div>
-            <p className="dashboard-kicker">Hospital Logistics</p>
-            <h1>Welcome back{user?.full_name ? `, ${user.full_name}` : ''}</h1>
-          </div>
-          <button type="button" className="btn btn-outline" onClick={handleLogout} disabled={isLoading}>
-            Sign out
-          </button>
-        </div>
+    <RequireAuth>
+      <Routes>
+        <Route index element={<DashboardRedirect />} />
 
-        <div className="dashboard-grid">
-          <article>
-            <span>Email</span>
-            <strong>{user?.email}</strong>
-          </article>
-          <article>
-            <span>Role</span>
-            <strong>{user?.role}</strong>
-          </article>
-          <article>
-            <span>Status</span>
-            <strong>{user?.is_active ? 'Active' : 'Inactive'}</strong>
-          </article>
-        </div>
+        <Route
+          path="nurse"
+          element={
+            <RequireRole role="NURSE">
+              <DashboardLayout Sidebar={NurseSidebar} portalLabel="Nurse Portal" />
+            </RequireRole>
+          }
+        >
+          <Route index element={<Navigate to="overview" replace />} />
+          <Route path="overview" element={<NurseOverview />} />
+          <Route path="create-request" element={<NurseCreateRequest />} />
+          <Route path="active-requests" element={<NurseActiveRequests />} />
+          <Route path="request-history" element={<NurseRequestHistory />} />
+          <Route path="notifications" element={<NurseNotifications />} />
+          <Route path="profile" element={<NurseProfile />} />
+        </Route>
 
-        <p className="dashboard-copy">
-          You are signed in with a valid access token. The app will refresh your session automatically when the access token expires.
-        </p>
+        <Route
+          path="porter"
+          element={
+            <RequireRole role="PORTER">
+              <DashboardLayout Sidebar={PorterSidebar} portalLabel="Porter Portal" />
+            </RequireRole>
+          }
+        >
+          <Route index element={<Navigate to="overview" replace />} />
+          <Route path="overview" element={<PorterOverview />} />
+          <Route path="assigned-tasks" element={<PorterAssignedTasks />} />
+          <Route path="active-task" element={<PorterActiveTask />} />
+          <Route path="task-history" element={<PorterTaskHistory />} />
+          <Route path="notifications" element={<PorterNotifications />} />
+          <Route path="profile" element={<PorterProfile />} />
+        </Route>
 
-        <a href="/" data-app-route className="dashboard-back-link">
-          Back to home
-        </a>
-      </section>
-    </main>
+        <Route path="*" element={<DashboardRedirect />} />
+      </Routes>
+    </RequireAuth>
   )
 }
 

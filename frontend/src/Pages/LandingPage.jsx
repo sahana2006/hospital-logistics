@@ -57,7 +57,7 @@ function LandingPage({ isAuthenticated = false }) {
             <a className="nav-link soft-link" href="#features">
               Features
             </a>
-            <a className="btn btn-login px-4" href={isAuthenticated ? '/dashboard' : '/login'} data-app-route>
+            <a className="btn btn-login px-4" href={isAuthenticated ? '/dashboard' : '/login'}>
               {isAuthenticated ? 'Dashboard' : 'Login'}
             </a>
           </div>
@@ -80,7 +80,7 @@ function LandingPage({ isAuthenticated = false }) {
                   smart routing, and analytics built for high-pressure clinical environments.
                 </p>
                 <div className="d-flex flex-wrap gap-3 mt-4">
-                  <a className="btn btn-primary btn-hero" href={isAuthenticated ? '/dashboard' : '/login'} data-app-route>
+                  <a className="btn btn-primary btn-hero" href={isAuthenticated ? '/dashboard' : '/login'}>
                     {isAuthenticated ? 'Open dashboard' : 'Login'}
                   </a>
                   <a className="btn btn-outline-light btn-hero-secondary" href="#features">

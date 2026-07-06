@@ -1,61 +1,41 @@
-﻿import { useEffect, useState } from 'react'
+﻿import { Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import DashboardPage from './Pages/DashboardPage'
 import LandingPage from './Pages/LandingPage'
 import LoginPage from './Pages/LoginPage'
 
-function AppRoutes() {
-  const [path, setPath] = useState(window.location.pathname)
+function LoginRoute() {
   const { isAuthenticated, isLoading } = useAuth()
 
-  const navigate = (nextPath) => {
-    if (nextPath !== window.location.pathname) {
-      window.history.pushState({}, '', nextPath)
-      setPath(nextPath)
-    }
+  if (isLoading) {
+    return (
+      <main className="auth-loading">
+        <p>Loading session...</p>
+      </main>
+    )
   }
 
-  useEffect(() => {
-    const handlePopState = () => setPath(window.location.pathname)
-    window.addEventListener('popstate', handlePopState)
-    return () => window.removeEventListener('popstate', handlePopState)
-  }, [])
-
-  useEffect(() => {
-    const handleLinkClick = (event) => {
-      const anchor = event.target.closest('a[data-app-route]')
-      if (!anchor) return
-
-      event.preventDefault()
-      navigate(anchor.getAttribute('href') || '/')
-    }
-
-    document.addEventListener('click', handleLinkClick)
-    return () => document.removeEventListener('click', handleLinkClick)
-  }, [])
-
-  useEffect(() => {
-    if (isLoading) return
-
-    if (path === '/dashboard' && !isAuthenticated) {
-      navigate('/login')
-      return
-    }
-
-    if (path === '/login' && isAuthenticated) {
-      navigate('/dashboard')
-    }
-  }, [path, isAuthenticated, isLoading])
-
-  if (path === '/login') {
-    return <LoginPage onNavigate={navigate} />
+  if (isAuthenticated) {
+    return <Navigate to="/dashboard" replace />
   }
 
-  if (path === '/dashboard') {
-    return <DashboardPage onNavigate={navigate} />
-  }
+  return <LoginPage />
+}
 
+function LandingRoute() {
+  const { isAuthenticated } = useAuth()
   return <LandingPage isAuthenticated={isAuthenticated} />
+}
+
+function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<LandingRoute />} />
+      <Route path="/login" element={<LoginRoute />} />
+      <Route path="/dashboard/*" element={<DashboardPage />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  )
 }
 
 function App() {

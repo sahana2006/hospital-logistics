@@ -1,8 +1,10 @@
 ﻿import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import './LoginPage.css'
 
-function LoginPage({ onNavigate }) {
+function LoginPage() {
+  const navigate = useNavigate()
   const { login, isLoading, error, clearError } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -20,7 +22,7 @@ function LoginPage({ onNavigate }) {
 
     try {
       await login(email.trim(), password)
-      onNavigate('/dashboard')
+      navigate('/dashboard')
     } catch {
       // Error message is handled by auth context.
     }
@@ -77,7 +79,7 @@ function LoginPage({ onNavigate }) {
               <button type="submit" className="btn btn-primary btn-login-submit" disabled={isLoading}>
                 {isLoading ? 'Signing in...' : 'Sign In'}
               </button>
-              <a href="/" data-app-route className="login-back-link">
+              <a href="/" className="login-back-link">
                 Back to home
               </a>
             </div>
