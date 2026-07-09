@@ -79,5 +79,20 @@ apiClient.interceptors.response.use(
 )
 
 export function getErrorMessage(error, fallback = 'Something went wrong.') {
-  return error?.response?.data?.message || error?.response?.data?.detail || fallback
+  const data = error?.response?.data
+  if (!data) return fallback
+
+  if (typeof data.message === 'string') return data.message
+  if (typeof data.detail === 'string') return data.detail
+
+  if (data.errors) {
+    if (typeof data.errors === 'string') return data.errors
+
+    const firstKey = Object.keys(data.errors)[0]
+    const firstError = data.errors[firstKey]
+    if (Array.isArray(firstError)) return firstError[0]
+    if (typeof firstError === 'string') return firstError
+  }
+
+  return fallback
 }

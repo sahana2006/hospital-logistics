@@ -287,6 +287,28 @@ def format_eta(seconds: int) -> str:
     return f"{minutes} min {remaining_seconds} sec"
 
 
+def format_route_display(route_stops: list[dict]) -> str:
+    """Format stored route stops as a human-readable path string."""
+    if not route_stops:
+        return ""
+    return " → ".join(stop.get("name", "Unknown") for stop in route_stops)
+
+
+def serialize_route_stops(location_ids: list[int]) -> list[dict]:
+    """Convert ordered location IDs into route stop payloads."""
+    if not location_ids:
+        return []
+
+    locations = HospitalLocation.objects.in_bulk(location_ids)
+    return [
+        {
+            "id": location_id,
+            "name": locations[location_id].name if location_id in locations else f"Location {location_id}",
+        }
+        for location_id in location_ids
+    ]
+
+
 def _add_edge_to_graph(
     graph: DefaultDict[int, dict[int, GraphEdge]],
     *,

@@ -3,7 +3,7 @@ from django.utils import timezone
 
 from authentication.models import User
 
-from .models import PorterStatus
+from .models import PorterNotification, PorterStatus
 
 
 @admin.register(PorterStatus)
@@ -13,6 +13,7 @@ class PorterStatusAdmin(admin.ModelAdmin):
         "porter",
         "status",
         "current_location",
+        "current_request",
         "last_status_update",
         "updated_at",
     )
@@ -28,16 +29,21 @@ class PorterStatusAdmin(admin.ModelAdmin):
         "porter__last_name",
         "current_location__name",
         "current_location__building",
+        "current_request__request_id",
     )
-    autocomplete_fields = ("porter", "current_location")
+    autocomplete_fields = ("porter", "current_location", "current_request")
     readonly_fields = ("created_at", "updated_at", "last_status_update")
     fieldsets = (
-        (None, {"fields": ("porter", "status", "current_location")}),
+        (None, {"fields": ("porter", "status", "current_location", "current_request")}),
         ("Timestamps", {"fields": ("last_status_update", "created_at", "updated_at")}),
     )
 
     def get_queryset(self, request):
-        return super().get_queryset(request).select_related("porter", "current_location")
+        return super().get_queryset(request).select_related(
+            "porter",
+            "current_location",
+            "current_request",
+        )
 
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
         if db_field.name == "porter":
@@ -54,3 +60,13 @@ class PorterStatusAdmin(admin.ModelAdmin):
         elif not change:
             obj.last_status_update = timezone.now()
         super().save_model(request, obj, form, change)
+
+
+@admin.register(PorterNotification)
+class PorterNotificationAdmin(admin.ModelAdmin):
+    ordering = ("-created_at",)
+    list_display = ("porter", "title", "request", "is_read", "created_at")
+    list_filter = ("is_read", "created_at")
+    search_fields = ("porter__email", "title", "message", "request__request_id")
+    autocomplete_fields = ("porter", "request")
+    readonly_fields = ("created_at",)

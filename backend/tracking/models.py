@@ -31,6 +31,13 @@ class PorterStatus(models.Model):
         null=True,
         blank=True,
     )
+    current_request = models.ForeignKey(
+        "logistics.Request",
+        on_delete=models.SET_NULL,
+        related_name="active_porter_statuses",
+        null=True,
+        blank=True,
+    )
     last_status_update = models.DateTimeField(default=timezone.now)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -42,6 +49,7 @@ class PorterStatus(models.Model):
         indexes = [
             models.Index(fields=["status"]),
             models.Index(fields=["current_location"]),
+            models.Index(fields=["current_request"]),
         ]
 
     def __str__(self):
@@ -57,7 +65,14 @@ class PorterStatus(models.Model):
         if self.current_location_id and not self.current_location.is_active:
             raise ValidationError({"current_location": "Current location must be an active hospital location."})
 
+        if self.status == self.Status.BUSY and not self.current_request_id:
+            raise ValidationError({"current_request": "Busy porters must have a current request."})
+
+        if self.status != self.Status.BUSY and self.current_request_id:
+            raise ValidationError({"current_request": "Current request must be cleared when porter is not busy."})
+
     def save(self, *args, **kwargs):
+        previous_status = None
         if self.pk:
             previous_status = (
                 type(self).objects.filter(pk=self.pk).values_list("status", flat=True).first()
@@ -69,3 +84,38 @@ class PorterStatus(models.Model):
 
         self.full_clean()
         super().save(*args, **kwargs)
+
+        if self.status == self.Status.AVAILABLE and previous_status != self.Status.AVAILABLE:
+            from logistics.assignment_engine import assign_pending_requests
+
+            assign_pending_requests()
+
+
+class PorterNotification(models.Model):
+    porter = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="porter_notifications",
+        limit_choices_to={"role": User.Role.PORTER},
+    )
+    request = models.ForeignKey(
+        "logistics.Request",
+        on_delete=models.CASCADE,
+        related_name="porter_notifications",
+        null=True,
+        blank=True,
+    )
+    title = models.CharField(max_length=120)
+    message = models.TextField()
+    is_read = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [
+            models.Index(fields=["porter", "is_read"]),
+            models.Index(fields=["-created_at"]),
+        ]
+
+    def __str__(self):
+        return f"{self.title} -> {self.porter.email}"

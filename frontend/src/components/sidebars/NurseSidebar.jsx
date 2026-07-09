@@ -6,7 +6,6 @@ const navItems = [
   { to: 'create-request', label: 'Create Request', icon: 'create' },
   { to: 'active-requests', label: 'Active Requests', icon: 'active' },
   { to: 'request-history', label: 'Request History', icon: 'history' },
-  { to: 'notifications', label: 'Notifications', icon: 'notifications' },
   { to: 'profile', label: 'Profile', icon: 'profile' },
 ]
 
@@ -16,7 +15,6 @@ function NavIcon({ name }) {
     create: 'M12 4v16M4 12h16',
     active: 'M6 6h12v4H6V6Zm0 8h12v4H6v-4Z',
     history: 'M6 4h12v16H6V4Zm2 3v2h8V7H8Zm0 5v2h8v-2H8Z',
-    notifications: 'M12 3a3 3 0 0 1 3 3v2.1c1.7.5 3 2 3 3.9V17H6v-4.9c0-1.9 1.3-3.4 3-3.9V6a3 3 0 0 1 3-3Zm0 18a2.5 2.5 0 0 0 2.5-2.5H9.5A2.5 2.5 0 0 0 12 21Z',
     profile: 'M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm-7 8a7 7 0 0 1 14 0H5Z',
   }
 

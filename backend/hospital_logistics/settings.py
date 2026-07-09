@@ -27,6 +27,7 @@ INSTALLED_APPS = [
     "authentication",
     "hospital",
     "tracking",
+    "logistics",
 ]
 
 MIDDLEWARE = [

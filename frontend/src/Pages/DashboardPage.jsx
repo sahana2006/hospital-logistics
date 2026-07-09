@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { DashboardRefreshProvider } from '../context/DashboardRefreshContext'
 import DashboardLayout from '../components/layout/DashboardLayout'
 import RequireAuth from '../components/RequireAuth'
 import RequireRole from '../components/RequireRole'
@@ -9,13 +10,11 @@ import NurseOverview from './nurse/NurseOverview'
 import NurseCreateRequest from './nurse/NurseCreateRequest'
 import NurseActiveRequests from './nurse/NurseActiveRequests'
 import NurseRequestHistory from './nurse/NurseRequestHistory'
-import NurseNotifications from './nurse/NurseNotifications'
 import NurseProfile from './nurse/NurseProfile'
 import PorterOverview from './porter/PorterOverview'
 import PorterAssignedTasks from './porter/PorterAssignedTasks'
 import PorterActiveTask from './porter/PorterActiveTask'
 import PorterTaskHistory from './porter/PorterTaskHistory'
-import PorterNotifications from './porter/PorterNotifications'
 import PorterProfile from './porter/PorterProfile'
 
 function DashboardRedirect() {
@@ -31,7 +30,8 @@ function DashboardRedirect() {
 function DashboardPage() {
   return (
     <RequireAuth>
-      <Routes>
+      <DashboardRefreshProvider>
+        <Routes>
         <Route index element={<DashboardRedirect />} />
 
         <Route
@@ -47,7 +47,6 @@ function DashboardPage() {
           <Route path="create-request" element={<NurseCreateRequest />} />
           <Route path="active-requests" element={<NurseActiveRequests />} />
           <Route path="request-history" element={<NurseRequestHistory />} />
-          <Route path="notifications" element={<NurseNotifications />} />
           <Route path="profile" element={<NurseProfile />} />
         </Route>
 
@@ -64,12 +63,12 @@ function DashboardPage() {
           <Route path="assigned-tasks" element={<PorterAssignedTasks />} />
           <Route path="active-task" element={<PorterActiveTask />} />
           <Route path="task-history" element={<PorterTaskHistory />} />
-          <Route path="notifications" element={<PorterNotifications />} />
           <Route path="profile" element={<PorterProfile />} />
         </Route>
 
         <Route path="*" element={<DashboardRedirect />} />
-      </Routes>
+        </Routes>
+      </DashboardRefreshProvider>
     </RequireAuth>
   )
 }
