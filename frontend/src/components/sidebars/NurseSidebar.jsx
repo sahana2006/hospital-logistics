@@ -12,7 +12,7 @@ const navItems = [
 function NavIcon({ name }) {
   const paths = {
     overview: 'M5 3h14v7H5V3Zm0 9h14v9H5v-9Z',
-    create: 'M12 4v16M4 12h16',
+    create: 'M6 6h12v4H6V6Zm0 8h12v4H6v-4Z',
     active: 'M6 6h12v4H6V6Zm0 8h12v4H6v-4Z',
     history: 'M6 4h12v16H6V4Zm2 3v2h8V7H8Zm0 5v2h8v-2H8Z',
     profile: 'M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm-7 8a7 7 0 0 1 14 0H5Z',

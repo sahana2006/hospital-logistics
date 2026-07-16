@@ -13,7 +13,6 @@ import NurseRequestHistory from './nurse/NurseRequestHistory'
 import NurseProfile from './nurse/NurseProfile'
 import PorterOverview from './porter/PorterOverview'
 import PorterAssignedTasks from './porter/PorterAssignedTasks'
-import PorterActiveTask from './porter/PorterActiveTask'
 import PorterTaskHistory from './porter/PorterTaskHistory'
 import PorterProfile from './porter/PorterProfile'
 
@@ -61,7 +60,6 @@ function DashboardPage() {
           <Route index element={<Navigate to="overview" replace />} />
           <Route path="overview" element={<PorterOverview />} />
           <Route path="assigned-tasks" element={<PorterAssignedTasks />} />
-          <Route path="active-task" element={<PorterActiveTask />} />
           <Route path="task-history" element={<PorterTaskHistory />} />
           <Route path="profile" element={<PorterProfile />} />
         </Route>

@@ -1,5 +1,10 @@
 import { apiClient } from './client'
 
+export async function fetchPorterDashboard() {
+  const response = await apiClient.get('/logistics/porter/requests/dashboard/')
+  return response.data
+}
+
 export async function fetchPorterTasks(params = {}) {
   const response = await apiClient.get('/logistics/porter/requests/', { params })
   return response.data
@@ -7,6 +12,10 @@ export async function fetchPorterTasks(params = {}) {
 
 export async function fetchOpenPorterTasks() {
   return fetchPorterTasks({ status: 'open' })
+}
+
+export async function fetchCompletedPorterTasks() {
+  return fetchPorterTasks({ status: 'completed' })
 }
 
 export async function acceptTask(id) {

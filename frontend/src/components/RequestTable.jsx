@@ -1,4 +1,15 @@
+import { formatDateTime } from '../utils/requestColumns'
 import './dashboard-components.css'
+
+function renderCell(column, row) {
+  const key = column.key || column
+  if (column.render) return column.render(row)
+
+  const value = row[key]
+  if (column.format === 'datetime') return formatDateTime(value)
+  if (column.format === 'meters') return value != null ? `${value} m` : '—'
+  return value ?? '—'
+}
 
 function RequestTable({ columns, rows = [], emptyMessage = 'No requests to display.' }) {
   const hasRows = rows.length > 0
@@ -19,8 +30,7 @@ function RequestTable({ columns, rows = [], emptyMessage = 'No requests to displ
               <tr key={row.id}>
                 {columns.map((column) => {
                   const key = column.key || column
-                  const value = column.render ? column.render(row) : row[key]
-                  return <td key={key}>{value ?? '—'}</td>
+                  return <td key={key}>{renderCell(column, row)}</td>
                 })}
               </tr>
             ))
